@@ -2809,12 +2809,8 @@ async fn apply_user_playback_prefs(
         }
 
         // --- audio_language_preference ---
-        // Only act if the client didn't specify a track and no default is already chosen.
-        if !client_wants_audio
-            && source
-                .default_audio_stream_index
-                .is_none()
-        {
+        // If the client didn't specify a track, look for a matching preferred language track.
+        if !client_wants_audio {
             if let Some(ref pref) = cfg.audio_language_preference {
                 let pref_two = lang_to_two_letter(pref);
                 if let Some(ref target) = pref_two {
@@ -2842,12 +2838,8 @@ async fn apply_user_playback_prefs(
         }
 
         // --- subtitle_language_preference ---
-        // Only act if the client didn't specify a track and no subtitle default is already set.
-        if !client_wants_subtitle
-            && source
-                .default_subtitle_stream_index
-                .is_none()
-        {
+        // If the client didn't specify a track, look for a matching preferred language track.
+        if !client_wants_subtitle {
             if let Some(ref pref) = cfg.subtitle_language_preference {
                 let pref_two = lang_to_two_letter(pref);
                 if let Some(ref target) = pref_two {
